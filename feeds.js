@@ -17,6 +17,23 @@ const feeds = {
     disabledShapes: true,
     activeTypes: ["2"],
   },
+  goldrunner: {
+    name: "Gold Runner",
+    url: "https://d34tiw64n5z4oh.cloudfront.net/wp-content/uploads/GRGTFS.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: true,
+    generateSchedules: true,
+    generateAtlasData: true,
+    useRouteShortNameForID: false,
+    scheduleRunNumbersRequired: true,
+    colorOverrides: {},
+    colorReplacements: {
+      FEE129: "008fd6"
+    },
+    disabledShapes: false,
+    activeTypes: ["2"],
+  },
   ctrail_hartford: {
     name: "CTRail Hartford Line",
     url: "https://ctrides.com/hlgtfs.zip",
