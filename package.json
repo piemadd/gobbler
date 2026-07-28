@@ -6,7 +6,7 @@
   "scripts": {
     "downloadZips": "node ./scripts/downloadZips.js",
     "extractZips": "node ./scripts/extractZips.js",
-    "processGTFS": "node ./scripts/processGTFS",
+    "processGTFS": "node ./scripts/processGTFS --max-old-space-size=4096",
     "fetchAdditionalShapes": "node ./scripts/fetchAdditionalShapes.js",
     "combineFeatures": "node ./scripts/combineFeatures.js",
     "exportColors": "node ./scripts/exportColors.js",
