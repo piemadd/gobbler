@@ -282,11 +282,7 @@ const processSchedules = async (chunk) => {
                                   if (stop.parent_station && stop.parent_station.length > 0) {
                                     parentStops[stop.stop_id] = stop.parent_station;
                                   } else {
-                                    stops[stop.stop_id] = {
-                                      name: stop.stop_name,
-                                      tz: agencyTZ,
-                                      services: {}
-                                    };
+                                    stops[stop.stop_id] = { name: stop.stop_name, tz: agencyTZ, services: {} };
 
                                     if (!stops[stop.stop_id].tz || stops[stop.stop_id].tz.length == 0) {
                                       stops[stop.stop_id].tz = findTZ(stop.stop_lat, stop.stop_lon);
@@ -534,15 +530,18 @@ const processSchedules = async (chunk) => {
                                                 todayClone.setUTCSeconds(trip.second);
                                                 const todayCloneSeconds = Math.floor(todayClone.valueOf() / 1000);
 
-                                                if (
-                                                  !nextDepForEachTrip[trip.tripID] ||
-                                                  nextDepForEachTrip[trip.tripID].time > todayClone.valueOf()
-                                                )
+                                                if (!nextDepForEachTrip[trip.tripID]) {
                                                   nextDepForEachTrip[trip.tripID] = {
-                                                    trip,
-                                                    todayKey,
-                                                    time: todayClone.valueOf()
+                                                    routeID: trip.routEID,
+                                                    shortTripID: trip.shortTripID,
+                                                    times: {}
                                                   };
+                                                }
+
+                                                if (!nextDepForEachTrip[trip.tripID].times[todayKey]) {
+                                                  nextDepForEachTrip[trip.tripID].times[todayKey] =
+                                                    todayClone.valueOf();
+                                                }
 
                                                 const secondsDiff = todayCloneSeconds - lastTimeStamp;
                                                 lastTimeStamp = todayCloneSeconds;
@@ -588,6 +587,13 @@ const processSchedules = async (chunk) => {
                                           { encoding: "utf8" }
                                         );
                                         console.log(`Done with ./schedules/${folder}/metadata.json`);
+                                        console.log(`Reprocessing nextDepForEachTrip for ${folder}`);
+
+                                        Object.keys(nextDepForEachTrip).forEach((tripID) => {
+                                          nextDepForEachTrip[tripID].times = Object.values(
+                                            nextDepForEachTrip[tripID].times
+                                          ).sort();
+                                        });
 
                                         fs.writeFileSync(
                                           `./schedules/${folder}/nextDeps.json`,
