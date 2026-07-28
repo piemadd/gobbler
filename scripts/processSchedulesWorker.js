@@ -571,6 +571,21 @@ const processSchedules = async (chunk) => {
 
                                         console.log(`Saving files for ${folder}`);
 
+                                        console.log(`Reprocessing nextDepForEachTrip for ${folder}`);
+
+                                        Object.keys(nextDepForEachTrip).forEach((tripID) => {
+                                          nextDepForEachTrip[tripID].times = Object.values(
+                                            nextDepForEachTrip[tripID].times
+                                          ).sort();
+                                        });
+
+                                        fs.writeFileSync(
+                                          `./schedules/${folder}/nextDeps.json`,
+                                          JSON.stringify(nextDepForEachTrip),
+                                          { encoding: "utf8" }
+                                        );
+                                        console.log(`Done with ./schedules/${folder}/nextDeps.json`);
+
                                         //metadata
                                         fs.writeFileSync(
                                           `./schedules/${folder}/metadata.json`,
@@ -587,20 +602,6 @@ const processSchedules = async (chunk) => {
                                           { encoding: "utf8" }
                                         );
                                         console.log(`Done with ./schedules/${folder}/metadata.json`);
-                                        console.log(`Reprocessing nextDepForEachTrip for ${folder}`);
-
-                                        Object.keys(nextDepForEachTrip).forEach((tripID) => {
-                                          nextDepForEachTrip[tripID].times = Object.values(
-                                            nextDepForEachTrip[tripID].times
-                                          ).sort();
-                                        });
-
-                                        fs.writeFileSync(
-                                          `./schedules/${folder}/nextDeps.json`,
-                                          JSON.stringify(nextDepForEachTrip),
-                                          { encoding: "utf8" }
-                                        );
-                                        console.log(`Done with ./schedules/${folder}/nextDeps.json`);
 
                                         let tempTripIDtoShortID = {};
 
