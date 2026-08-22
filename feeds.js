@@ -302,7 +302,7 @@ const feeds = {
     headers: {},
     urlEnv: [],
     doAllShapes: false,
-    generateSchedules: true,
+    generateSchedules: false,
     scheduleRunNumbersRequired: false,
     colorOverrides: {},
     colorReplacements: {
