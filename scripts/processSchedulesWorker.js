@@ -66,7 +66,7 @@ const processSchedules = async (chunk) => {
   for (let i = 0; i < chunk.length; i++) {
     const folder = chunk[i];
 
-    //if (folder != "amtrak") continue; // FOR DEBUG
+    //if (folder != "cta") continue; // FOR DEBUG
 
     if (!feedConfigs[folder].generateSchedules) continue;
     console.log("Generating schedules for", folder);
@@ -135,7 +135,8 @@ const processSchedules = async (chunk) => {
                 sName: route.route_short_name,
                 lName: route.route_long_name,
                 type: route.route_type,
-                color: route.route_color //routeColor on legacy shapes
+                color: route.route_color, //routeColor on legacy shapes
+                dontGenerate: !feedConfigs[folder].activeScheduleTypes.includes(route.route_type),
               };
             },
             complete: () => {
@@ -192,7 +193,8 @@ const processSchedules = async (chunk) => {
                         serviceID: trip.service_id,
                         times: [],
                         headsign: trip.trip_headsign,
-                        headsignIndex: -1
+                        headsignIndex: -1,
+                        dontGenerate: routes[trip.route_id].dontGenerate,
                       };
                     },
                     complete: () => {
@@ -313,6 +315,8 @@ const processSchedules = async (chunk) => {
                                       const stopTime = row.data;
                                       const stopID = parentStops[stopTime.stop_id] ?? stopTime.stop_id;
 
+                                      if (trips[stopTime.trip_id].dontGenerate) return;
+
                                       if (!stopTime.arrival_time && !stopTime.departure_time) return;
                                       const timeParsed = (stopTime.departure_time ?? stopTime.arrival_time)
                                         .split(":")
@@ -355,6 +359,16 @@ const processSchedules = async (chunk) => {
                                       headsignsIndex[headsign] = 1; // trust the process here
                                     },
                                     complete: () => {
+                                      console.log(`Removing non-generated routes for ${folder}`);
+                                      Object.keys(routes).forEach((routeID) => {
+                                        if (routes[routeID].dontGenerate) delete routes[routeID];
+                                      });
+
+                                      console.log(`Removing non-generated trips for ${folder}`);
+                                      Object.keys(trips).forEach((tripID) => {
+                                        if (trips[tripID].dontGenerate) delete trips[tripID];
+                                      });
+
                                       console.log(`Reprocessing stop_times of trips for ${folder}`);
                                       Object.values(trips)
                                         .sort((a, b) => a.timeNum - b.timeNum)

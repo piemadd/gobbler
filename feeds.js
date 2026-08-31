@@ -16,6 +16,7 @@ const feeds = {
     },
     disabledShapes: true,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   goldrunner: {
     name: "Gold Runner",
@@ -33,6 +34,7 @@ const feeds = {
     },
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   ctrail_hartford: {
     name: "CTRail Hartford Line",
@@ -48,6 +50,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: true,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   via_rail: {
     name: "VIA Rail",
@@ -62,6 +65,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   brightline: {
     name: "Brightline",
@@ -81,6 +85,7 @@ const feeds = {
     },
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   metrolink_la: {
     name: "LA Metrolink",
@@ -96,6 +101,7 @@ const feeds = {
     textColorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   flixbus_us: {
     name: "Flixbus US",
@@ -109,6 +115,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["3"],
+    activeScheduleTypes: ["3"],
   },
   pace: {
     name: "Pace Bus",
@@ -122,6 +129,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   bart: {
     name: "BART",
@@ -134,6 +142,7 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     activeTypes: ["0", "1"],
+    activeScheduleTypes: ["0", "1"],
   },
   RG: {
     name: "Regional GTFS",
@@ -147,6 +156,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["0", "1", "2", "3", "4", "5"],
+    activeScheduleTypes: ["0", "1", "3", "4", "5"],
   },
   metra: {
     name: "Metra",
@@ -160,6 +170,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
     convertTripID: (id) => {
       const arr = id.split("_");
 
@@ -178,6 +189,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["1", "2"],
+    activeScheduleTypes: ["1", "2"],
   },
   mbta: {
     name: "MBTA",
@@ -191,6 +203,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   lirr: {
     name: "Long Island Railroad (MTA)",
@@ -204,6 +217,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   mnrr: {
     name: "Metro North (MTA)",
@@ -217,6 +231,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
+    activeScheduleTypes: ["2"],
   },
   nyct_bronx: {
     name: "NYC Bronx Buses",
@@ -230,6 +245,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   nyct_brooklyn: {
     name: "NYC Brooklyn Buses",
@@ -243,6 +259,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   nyct_manhattan: {
     name: "NYC Manhattan Buses",
@@ -256,6 +273,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   nyct_queens: {
     name: "NYC Queens Buses",
@@ -269,6 +287,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   nyct_staten_island: {
     name: "NYC Staten Island Buses",
@@ -282,6 +301,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   nyct_mta_bus_company: {
     name: "NYC MTA Bus Company",
@@ -295,6 +315,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   cta: {
     name: "Chicago Transit Authority",
@@ -302,7 +323,7 @@ const feeds = {
     headers: {},
     urlEnv: [],
     doAllShapes: false,
-    generateSchedules: false,
+    generateSchedules: true,
     scheduleRunNumbersRequired: false,
     colorOverrides: {},
     colorReplacements: {
@@ -311,6 +332,7 @@ const feeds = {
     noSegments: true,
     disabledShapes: false,
     activeTypes: ["1"],
+    activeScheduleTypes: ["1"],
   },
   cdmx_metro: {
     name: "Mexico City Metro",
@@ -327,6 +349,7 @@ const feeds = {
     activeTypes: [
       //"1"
     ],
+    activeScheduleTypes: [],
   },
   dekalb_il: {
     name: "Dekalb, IL Huskie Lines",
@@ -341,6 +364,7 @@ const feeds = {
     noSegments: true,
     disabledShapes: false,
     activeTypes: ["3"],
+    activeScheduleTypes: ["3"],
     useRouteShortNameForID: true,
   },
   mdot_metro: {
@@ -356,6 +380,7 @@ const feeds = {
     noSegments: true,
     disabledShapes: false,
     activeTypes: ["1"],
+    activeScheduleTypes: ["1"],
   },
   southshore: {
     name: "South Shore Line",
@@ -375,6 +400,7 @@ const feeds = {
     activeTypes: [
       "2"
     ],
+    activeScheduleTypes: ["2"],
   },
   casco_bay_lines: {
     name: "Casco Bay Lines",
@@ -388,6 +414,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   gp_metro: {
     name: "GP Metro",
@@ -401,6 +428,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   south_portland: {
     name: "South Portland Bus Lines",
@@ -414,6 +442,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
+    activeScheduleTypes: [],
   },
   marta: {
     name: "MARTA",
@@ -427,6 +456,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [], //["1"],
+    activeScheduleTypes: [],
   },
 };
 
