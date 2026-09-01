@@ -284,7 +284,7 @@ const processSchedules = async (chunk) => {
                                 step: async (row) => {
                                   const stop = row.data;
 
-                                  if (stop.parent_station && stop.parent_station.length > 0) {
+                                  if (stop.parent_station && stop.parent_station.length > 0 && !feedConfigs[folder].dontUseParentStationForSchedule) {
                                     parentStops[stop.stop_id] = stop.parent_station;
                                   } else {
                                     stops[stop.stop_id] = { name: stop.stop_name, tz: agencyTZ, services: {} };

@@ -325,6 +325,7 @@ const feeds = {
     doAllShapes: false,
     generateSchedules: true,
     scheduleRunNumbersRequired: true,
+    dontUseParentStationForSchedule: true,
     colorOverrides: {},
     colorReplacements: {
       "565a5c": "949ca1",
