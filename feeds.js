@@ -324,7 +324,7 @@ const feeds = {
     urlEnv: [],
     doAllShapes: false,
     generateSchedules: true,
-    scheduleRunNumbersRequired: false,
+    scheduleRunNumbersRequired: true,
     colorOverrides: {},
     colorReplacements: {
       "565a5c": "949ca1",
