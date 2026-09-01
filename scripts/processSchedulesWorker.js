@@ -66,7 +66,7 @@ const processSchedules = async (chunk) => {
   for (let i = 0; i < chunk.length; i++) {
     const folder = chunk[i];
 
-    //if (folder != "cta") continue; // FOR DEBUG
+    if (folder != "cta") continue; // FOR DEBUG
 
     if (!feedConfigs[folder].generateSchedules) continue;
     console.log("Generating schedules for", folder);
@@ -131,15 +131,17 @@ const processSchedules = async (chunk) => {
                 route.route_id = route.route_short_name;
               }
 
+              if (!feedConfigs[folder].activeScheduleTypes.includes(route.route_type)) return; // don't generate
+
               routes[route.route_id] = {
                 sName: route.route_short_name,
                 lName: route.route_long_name,
                 type: route.route_type,
                 color: route.route_color, //routeColor on legacy shapes
-                dontGenerate: !feedConfigs[folder].activeScheduleTypes.includes(route.route_type),
               };
             },
             complete: () => {
+              console.log(`Total route count for ${folder}: ${Object.keys(routes).length}`);
               console.log(`Reprocessing routes for ${folder}`);
 
               routesArr = Object.keys(routes);
@@ -175,6 +177,8 @@ const processSchedules = async (chunk) => {
                       if (feedConfigs[folder]["useRouteShortNameForID"])
                         trip.route_id = routeIDReplacements[trip.route_id];
 
+                      if (!routes[trip.route_id]) return; // route does not exist
+
                       const useShortNames = trip.trip_short_name && trip.trip_short_name.length > 0;
                       if (useShortNames) shortTripIDs[trip.trip_id] = trip.trip_short_name;
                       const tripIDToUse = trip.trip_id; //useShortNames ? trip.trip_short_name : trip.trip_id;
@@ -194,7 +198,6 @@ const processSchedules = async (chunk) => {
                         times: [],
                         headsign: trip.trip_headsign,
                         headsignIndex: -1,
-                        dontGenerate: routes[trip.route_id].dontGenerate,
                       };
                     },
                     complete: () => {
@@ -315,7 +318,7 @@ const processSchedules = async (chunk) => {
                                       const stopTime = row.data;
                                       const stopID = parentStops[stopTime.stop_id] ?? stopTime.stop_id;
 
-                                      if (trips[stopTime.trip_id].dontGenerate) return;
+                                      if (!trips[stopTime.trip_id]) return; // trip does not exist
 
                                       if (!stopTime.arrival_time && !stopTime.departure_time) return;
                                       const timeParsed = (stopTime.departure_time ?? stopTime.arrival_time)
@@ -359,16 +362,6 @@ const processSchedules = async (chunk) => {
                                       headsignsIndex[headsign] = 1; // trust the process here
                                     },
                                     complete: () => {
-                                      console.log(`Removing non-generated routes for ${folder}`);
-                                      Object.keys(routes).forEach((routeID) => {
-                                        if (routes[routeID].dontGenerate) delete routes[routeID];
-                                      });
-
-                                      console.log(`Removing non-generated trips for ${folder}`);
-                                      Object.keys(trips).forEach((tripID) => {
-                                        if (trips[tripID].dontGenerate) delete trips[tripID];
-                                      });
-
                                       console.log(`Reprocessing stop_times of trips for ${folder}`);
                                       Object.values(trips)
                                         .sort((a, b) => a.timeNum - b.timeNum)
@@ -463,7 +456,7 @@ const processSchedules = async (chunk) => {
                                         let compressedTripsProtoMessage = MultipleVehiclesScheduleMessage.fromObject({
                                           vehicleScheduleMessage: compressedTripsRaw
                                         });
-                                        //fs.writeFileSync(`./schedules/${folder}/vehicles.json`, JSON.stringify(compressedTripsRaw), { encoding: 'utf8' });
+                                        
                                         compressedTripsRaw = null;
                                         let compressedTripsBufProto =
                                           MultipleVehiclesScheduleMessage.encode(compressedTripsProtoMessage).finish();
@@ -472,6 +465,8 @@ const processSchedules = async (chunk) => {
                                         if (fs.existsSync(`./schedules/${folder}`))
                                           fs.rmSync(`./schedules/${folder}`, { recursive: true, force: true });
                                         fs.mkdirSync(`./schedules/${folder}`);
+                                        
+                                        //fs.writeFileSync(`./schedules/${folder}/vehicles.json`, JSON.stringify(compressedTripsRaw), { encoding: 'utf8' });
 
                                         fs.writeFileSync(`./schedules/${folder}/vehicles.pbf`, compressedTripsBufProto);
                                         console.log(`Done with ./schedules/${folder}/vehicles.pbf`);
