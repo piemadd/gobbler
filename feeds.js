@@ -10,13 +10,13 @@ const feeds = {
     useRouteShortNameForID: false,
     scheduleRunNumbersRequired: true,
     colorOverrides: {},
-    colorReplacements: {
-      CAE4F1: "008fd6",
-      "000000": "008fd6",
-    },
+    colorReplacements: { CAE4F1: "008fd6", "000000": "008fd6" },
     disabledShapes: true,
     activeTypes: ["2"],
     activeScheduleTypes: ["2"],
+    defaultDictsSchedules: {
+      stops: { name: "Ocean Springs Amtrak Station", tz: "America/New_York", services: {}, tzOffset: [4, 0] }
+    }
   },
   goldrunner: {
     name: "Gold Runner",
@@ -29,12 +29,10 @@ const feeds = {
     useRouteShortNameForID: false,
     scheduleRunNumbersRequired: true,
     colorOverrides: {},
-    colorReplacements: {
-      FEE129: "008fd6"
-    },
+    colorReplacements: { FEE129: "008fd6" },
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   ctrail_hartford: {
     name: "CTRail Hartford Line",
@@ -50,7 +48,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: true,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   cttransit: {
     name: "CTTransit",
@@ -66,7 +64,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: true,
     activeTypes: ["3"],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   via_rail: {
     name: "VIA Rail",
@@ -81,7 +79,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   brightline: {
     name: "Brightline",
@@ -93,15 +91,13 @@ const feeds = {
     generateAtlasData: true,
     scheduleRunNumbersRequired: true,
     colorOverrides: {},
-    colorReplacements: {
-      F2E205: "FFDB00",
-    },
+    colorReplacements: { F2E205: "FFDB00" },
     textColorReplacements: {
       //"0D0D0D": "363636"
     },
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   metrolink_la: {
     name: "LA Metrolink",
@@ -117,7 +113,7 @@ const feeds = {
     textColorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   flixbus_us: {
     name: "Flixbus US",
@@ -131,7 +127,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["3"],
-    activeScheduleTypes: ["3"],
+    activeScheduleTypes: ["3"]
   },
   pace: {
     name: "Pace Bus",
@@ -145,7 +141,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   bart: {
     name: "BART",
@@ -158,7 +154,7 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     activeTypes: ["0", "1"],
-    activeScheduleTypes: ["0", "1"],
+    activeScheduleTypes: ["0", "1"]
   },
   RG: {
     name: "Regional GTFS",
@@ -172,7 +168,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["0", "1", "2", "3", "4", "5"],
-    activeScheduleTypes: ["0", "1", "3", "4", "5"],
+    activeScheduleTypes: ["0", "1", "3", "4", "5"]
   },
   metra: {
     name: "Metra",
@@ -191,7 +187,7 @@ const feeds = {
       const arr = id.split("_");
 
       return arr[0].replaceAll("-", "") + "-" + arr[1].match(/(\d+)/)[0];
-    },
+    }
   },
   nyct_subway: {
     name: "NYC Subway",
@@ -205,7 +201,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["1", "2"],
-    activeScheduleTypes: ["1", "2"],
+    activeScheduleTypes: ["1", "2"]
   },
   mbta: {
     name: "MBTA",
@@ -219,7 +215,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   lirr: {
     name: "Long Island Railroad (MTA)",
@@ -233,7 +229,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   mnrr: {
     name: "Metro North (MTA)",
@@ -247,7 +243,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: ["2"],
-    activeScheduleTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   nyct_bronx: {
     name: "NYC Bronx Buses",
@@ -261,7 +257,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   nyct_brooklyn: {
     name: "NYC Brooklyn Buses",
@@ -275,7 +271,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   nyct_manhattan: {
     name: "NYC Manhattan Buses",
@@ -289,7 +285,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   nyct_queens: {
     name: "NYC Queens Buses",
@@ -303,7 +299,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   nyct_staten_island: {
     name: "NYC Staten Island Buses",
@@ -317,7 +313,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   nyct_mta_bus_company: {
     name: "NYC MTA Bus Company",
@@ -331,7 +327,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   cta: {
     name: "Chicago Transit Authority",
@@ -343,13 +339,11 @@ const feeds = {
     scheduleRunNumbersRequired: true,
     dontUseParentStationForSchedule: true,
     colorOverrides: {},
-    colorReplacements: {
-      "565a5c": "949ca1",
-    },
+    colorReplacements: { "565a5c": "949ca1" },
     noSegments: true,
     disabledShapes: false,
     activeTypes: ["1"],
-    activeScheduleTypes: ["1"],
+    activeScheduleTypes: ["1"]
   },
   cdmx_metro: {
     name: "Mexico City Metro",
@@ -366,7 +360,7 @@ const feeds = {
     activeTypes: [
       //"1"
     ],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   dekalb_il: {
     name: "Dekalb, IL Huskie Lines",
@@ -382,7 +376,7 @@ const feeds = {
     disabledShapes: false,
     activeTypes: ["3"],
     activeScheduleTypes: ["3"],
-    useRouteShortNameForID: true,
+    useRouteShortNameForID: true
   },
   mdot_metro: {
     name: "MDOT (Maryland) Metro",
@@ -397,7 +391,7 @@ const feeds = {
     noSegments: true,
     disabledShapes: false,
     activeTypes: ["1"],
-    activeScheduleTypes: ["1"],
+    activeScheduleTypes: ["1"]
   },
   southshore: {
     name: "South Shore Line",
@@ -407,17 +401,13 @@ const feeds = {
     doAllShapes: false,
     generateSchedules: true,
     scheduleRunNumbersRequired: true,
-    colorOverrides: {
-      so_shore: ["EA6E10", "000000"],
-    },
+    colorOverrides: { so_shore: ["EA6E10", "000000"] },
     colorReplacements: {},
     noSegments: false,
     disabledShapes: false,
     //subfolder: "google_transit/*",
-    activeTypes: [
-      "2"
-    ],
-    activeScheduleTypes: ["2"],
+    activeTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   casco_bay_lines: {
     name: "Casco Bay Lines",
@@ -431,7 +421,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   gp_metro: {
     name: "GP Metro",
@@ -445,7 +435,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   south_portland: {
     name: "South Portland Bus Lines",
@@ -459,7 +449,7 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [],
-    activeScheduleTypes: [],
+    activeScheduleTypes: []
   },
   marta: {
     name: "MARTA",
@@ -473,8 +463,8 @@ const feeds = {
     colorReplacements: {},
     disabledShapes: false,
     activeTypes: [], //["1"],
-    activeScheduleTypes: [],
-  },
+    activeScheduleTypes: []
+  }
 };
 
 module.exports = feeds;

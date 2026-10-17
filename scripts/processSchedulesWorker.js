@@ -66,7 +66,7 @@ const processSchedules = async (chunk) => {
   for (let i = 0; i < chunk.length; i++) {
     const folder = chunk[i];
 
-    //if (folder != "cta") continue; // FOR DEBUG
+    //if (folder != "amtrak") continue; // FOR DEBUG
 
     if (!feedConfigs[folder].generateSchedules) continue;
     console.log("Generating schedules for", folder);
@@ -81,7 +81,7 @@ const processSchedules = async (chunk) => {
     let servicesForEachDate = {};
     let headsignsArr = [];
     let headsignsIndex = {};
-    let stops = {};
+    let stops = feedConfigs[folder]?.defaultDictsSchedules?.stops ?? {};
     let parentStops = {};
     let timeBetweenStops = {};
     let stoppingPatterns = {};
@@ -294,6 +294,8 @@ const processSchedules = async (chunk) => {
                                     }
 
                                     stops[stop.stop_id].tzOffset = getOffset(stops[stop.stop_id].tz);
+
+                                    console.log(stops[stop.stop_id])
                                   }
                                 },
                                 complete: () => {
