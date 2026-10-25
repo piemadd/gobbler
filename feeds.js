@@ -15,7 +15,7 @@ const feeds = {
     activeTypes: ["2"],
     activeScheduleTypes: ["2"],
     defaultDictsSchedules: {
-      stops: { name: "Ocean Springs Amtrak Station", tz: "America/New_York", services: {}, tzOffset: [4, 0] }
+      stops: {}
     }
   },
   goldrunner: {

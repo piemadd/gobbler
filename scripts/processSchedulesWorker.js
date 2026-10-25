@@ -294,8 +294,6 @@ const processSchedules = async (chunk) => {
                                     }
 
                                     stops[stop.stop_id].tzOffset = getOffset(stops[stop.stop_id].tz);
-
-                                    console.log(stops[stop.stop_id])
                                   }
                                 },
                                 complete: () => {
