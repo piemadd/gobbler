@@ -203,8 +203,22 @@ const feeds = {
     activeTypes: ["1", "2"],
     activeScheduleTypes: ["1", "2"]
   },
-  mbta: {
+  mbta_bus: {
     name: "MBTA",
+    url: "https://cdn.mbta.com/MBTA_GTFS.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: false,
+    generateSchedules: true,
+    scheduleRunNumbersRequired: false,
+    colorOverrides: {},
+    colorReplacements: {},
+    disabledShapes: false,
+    activeTypes: ['3'],
+    activeScheduleTypes: []
+  },
+  mbta_train: {
+    name: "MBTA Commuter Rail & Subways",
     url: "https://cdn.mbta.com/MBTA_GTFS.zip",
     headers: {},
     urlEnv: [],
@@ -214,8 +228,22 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     disabledShapes: false,
-    activeTypes: [],
-    activeScheduleTypes: []
+    activeTypes: ['0', '1', '2'],
+    activeScheduleTypes: ['0', '1', '2']
+  },
+  mbta_ferry: {
+    name: "MBTA Ferries",
+    url: "https://cdn.mbta.com/MBTA_GTFS.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: false,
+    generateSchedules: true,
+    scheduleRunNumbersRequired: true,
+    colorOverrides: {},
+    colorReplacements: {},
+    disabledShapes: false,
+    activeTypes: ['4'],
+    activeScheduleTypes: ['4']
   },
   lirr: {
     name: "Long Island Railroad (MTA)",
