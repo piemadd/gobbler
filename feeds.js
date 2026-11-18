@@ -14,9 +14,7 @@ const feeds = {
     disabledShapes: true,
     activeTypes: ["2"],
     activeScheduleTypes: ["2"],
-    defaultDictsSchedules: {
-      stops: {}
-    }
+    defaultDictsSchedules: { stops: {} }
   },
   goldrunner: {
     name: "Gold Runner",
@@ -214,11 +212,11 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     disabledShapes: false,
-    activeTypes: ['3'],
+    activeTypes: ["3"],
     activeScheduleTypes: []
   },
-  mbta_train: {
-    name: "MBTA Commuter Rail & Subways",
+  mbta_subway: {
+    name: "MBTA Subways",
     url: "https://cdn.mbta.com/MBTA_GTFS.zip",
     headers: {},
     urlEnv: [],
@@ -228,8 +226,22 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     disabledShapes: false,
-    activeTypes: ['0', '1', '2'],
-    activeScheduleTypes: ['0', '1', '2']
+    activeTypes: ["0", "1"],
+    activeScheduleTypes: ["0", "1"]
+  },
+  mbta_cr: {
+    name: "MBTA Commuter Rail",
+    url: "https://cdn.mbta.com/MBTA_GTFS.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: false,
+    generateSchedules: true,
+    scheduleRunNumbersRequired: true,
+    colorOverrides: {},
+    colorReplacements: {},
+    disabledShapes: false,
+    activeTypes: ["2"],
+    activeScheduleTypes: ["2"]
   },
   mbta_ferry: {
     name: "MBTA Ferries",
@@ -242,8 +254,8 @@ const feeds = {
     colorOverrides: {},
     colorReplacements: {},
     disabledShapes: false,
-    activeTypes: ['4'],
-    activeScheduleTypes: ['4']
+    activeTypes: ["4"],
+    activeScheduleTypes: ["4"]
   },
   lirr: {
     name: "Long Island Railroad (MTA)",
