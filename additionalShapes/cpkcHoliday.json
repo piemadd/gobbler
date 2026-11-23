@@ -462,6 +462,7 @@
       "type": "Feature",
       "id": 3,
       "properties": {
+        "Route": "Canada",
         "routeID": "CA",
         "provider": "cpkc",
         "routeShortName": "CA",
@@ -87734,6 +87735,7 @@
       "type": "Feature",
       "id": 3585,
       "properties": {
+        "Route": "US",
         "routeID": "US",
         "provider": "cpkc",
         "routeShortName": "US",
