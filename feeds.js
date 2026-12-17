@@ -110,8 +110,8 @@ const feeds = {
     colorReplacements: {},
     textColorReplacements: {},
     disabledShapes: false,
-    activeTypes: ["2"],
-    activeScheduleTypes: ["2"]
+    activeTypes: ["2", "3"],
+    activeScheduleTypes: ["2", "3"]
   },
   metrolink_la: {
     name: "LA Metrolink",
