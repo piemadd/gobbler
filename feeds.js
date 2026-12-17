@@ -97,6 +97,22 @@ const feeds = {
     activeTypes: ["2"],
     activeScheduleTypes: ["2"]
   },
+  ontario_northland: {
+    name: "Ontario Northland",
+    url: "https://ontarionorthland.tmix.se/gtfs/gtfs.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: true,
+    generateSchedules: true,
+    generateAtlasData: true,
+    scheduleRunNumbersRequired: true,
+    colorOverrides: {},
+    colorReplacements: {},
+    textColorReplacements: {},
+    disabledShapes: false,
+    activeTypes: ["2"],
+    activeScheduleTypes: ["2"]
+  },
   metrolink_la: {
     name: "LA Metrolink",
     url: "https://metrolinktrains.com/globalassets/about/gtfs/gtfs.zip",
