@@ -113,6 +113,21 @@ const feeds = {
     activeTypes: ["2", "3"],
     activeScheduleTypes: ["2", "3"]
   },
+  montreal_rem: {
+    name: "Montreal REM",
+    url: "https://gtfs-prod.pulsaroperations.ca/gtfs/gtfs.zip",
+    headers: {},
+    urlEnv: [],
+    doAllShapes: true,
+    generateSchedules: true,
+    scheduleRunNumbersRequired: false,
+    colorOverrides: {},
+    colorReplacements: {},
+    textColorReplacements: {},
+    disabledShapes: false,
+    activeTypes: ['0'],
+    activeScheduleTypes: ["0"]
+  },
   metrolink_la: {
     name: "LA Metrolink",
     url: "https://metrolinktrains.com/globalassets/about/gtfs/gtfs.zip",
