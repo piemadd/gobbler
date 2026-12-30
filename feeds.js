@@ -126,7 +126,8 @@ const feeds = {
     textColorReplacements: {},
     disabledShapes: false,
     activeTypes: ['0'],
-    activeScheduleTypes: ["0"]
+    activeScheduleTypes: ["0"],
+    dontUseParentStationForSchedule: true,
   },
   metrolink_la: {
     name: "LA Metrolink",
