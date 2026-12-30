@@ -120,7 +120,7 @@ const feeds = {
     urlEnv: [],
     doAllShapes: true,
     generateSchedules: true,
-    scheduleRunNumbersRequired: false,
+    scheduleRunNumbersRequired: true,
     colorOverrides: {},
     colorReplacements: {},
     textColorReplacements: {},
